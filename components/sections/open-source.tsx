@@ -1,146 +1,173 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
+import { useRef, useState } from "react";
+import { CountUp } from "@/components/shared/count-up";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { openSourceCopy, personal, sections } from "@/lib/data";
 import type { OssEntry, OssView } from "@/lib/oss";
 import { cardReveal, staggerContainer, viewportSoft } from "@/lib/motion";
 
-function StatusChip({ entry }: { entry: OssEntry }) {
+type Filter = "all" | "merged" | "open";
+
+function Stamp({ entry }: { entry: OssEntry }) {
   return (
-    <span className="os-chip" data-state={entry.state}>
-      <span className="os-chip-dot" aria-hidden="true" />
-      {entry.state === "merged" ? "merged" : "in review"}
+    <span className="stamp" data-state={entry.state}>
+      {entry.state === "merged" ? (
+        <>
+          <Check size={13} strokeWidth={3} /> merged
+        </>
+      ) : (
+        "in review"
+      )}
     </span>
   );
 }
 
 export function OpenSource({ view }: { view: OssView }) {
-  const [showAll, setShowAll] = useState(false);
+  const [filter, setFilter] = useState<Filter>("all");
+  const wallRef = useRef<HTMLDivElement>(null);
+  const wallIn = useInView(wallRef, { once: true, amount: 0.15 });
+
+  const tiles = view.ledger.filter((e) => filter === "all" || e.state === filter);
+  const tabs: { key: Filter; label: string; count: number }[] = [
+    { key: "all", label: "all", count: view.ledger.length },
+    { key: "merged", label: "merged", count: view.mergedCount },
+    { key: "open", label: "in review", count: view.openCount },
+  ];
 
   return (
     <section id="open-source" className="section">
       <div className="container-x">
-        <SectionHeading
-          eyebrow={openSourceCopy.eyebrow}
-          title={sections.openSource}
-          className="mb-4"
-        />
+        <SectionHeading eyebrow={openSourceCopy.eyebrow} title={sections.openSource} className="mb-4" />
         <p className="mb-10 max-w-2xl text-lg text-muted">{openSourceCopy.intro}</p>
+      </div>
 
-        {/* the best fixes, one line each */}
-        <motion.div
-          className="os-grid"
-          variants={staggerContainer(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportSoft}
-        >
-          {view.featured.map((entry) => {
-            const story = entry.story!;
-            return (
+      {/* the four strongest fixes, as big coloured cards */}
+      <motion.div
+        className="project-rail"
+        variants={staggerContainer(0.1)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportSoft}
+      >
+        {view.featured.map((entry) => {
+          const story = entry.story!;
+          return (
+            <motion.article
+              key={entry.key}
+              variants={cardReveal}
+              className="project-card fix-card"
+              style={{ "--card": story.accent ?? "#e5e5e5" } as React.CSSProperties}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="project-title">{entry.company}</h3>
+                <Stamp entry={entry} />
+              </div>
+              <span className="project-meta">
+                {entry.repoName} #{entry.number} · {entry.date}
+              </span>
+
+              {story.result && (
+                <p className="fix-result">
+                  <CountUp value={story.result} className="fix-result-value" />
+                  {story.resultLabel && <span className="project-stat-label">{story.resultLabel}</span>}
+                </p>
+              )}
+
+              <p className="fix-hook">{story.hook}</p>
+
+              <div className="mt-auto pt-2">
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-btn project-btn-solid"
+                  aria-label={`${entry.company} #${entry.number} on GitHub`}
+                >
+                  view the PR <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </motion.article>
+          );
+        })}
+      </motion.div>
+
+      {/* the wall: every pull request, live from GitHub */}
+      <div className="container-x mt-20">
+        <div className="wall-head">
+          <div className="flex flex-col gap-3">
+            <h3 className="wall-title">{openSourceCopy.wallTitle}</h3>
+            <p className="max-w-xl text-muted">{openSourceCopy.wallIntro}</p>
+          </div>
+          <div className="wall-tabs" role="tablist" aria-label="Filter pull requests">
+            {tabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={filter === tab.key}
+                className="wall-tab"
+                data-on={filter === tab.key}
+                data-kind={tab.key}
+                onClick={() => setFilter(tab.key)}
+              >
+                <CountUp value={String(tab.count)} className="wall-tab-count" />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <motion.div ref={wallRef} className="wall" data-in={wallIn} layout>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {tiles.map((entry, i) => (
               <motion.a
                 key={entry.key}
+                layout
                 href={entry.url}
                 target="_blank"
                 rel="noreferrer"
-                variants={cardReveal}
-                className="os-card group"
+                className="wall-tile"
+                data-state={entry.state}
                 data-cursor="hover"
+                style={{ "--i": i } as React.CSSProperties}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+                title={entry.story?.hook ?? entry.title}
               >
-                <span className="os-card-accent" aria-hidden />
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="flex items-baseline gap-2.5">
-                    <span className="text-base font-medium">{entry.company}</span>
-                    <span className="font-mono text-xs text-muted">
-                      {entry.repoName} #{entry.number}
-                    </span>
-                  </span>
-                  <StatusChip entry={entry} />
-                </div>
-
-                {story.result && (
-                  <p className="os-result">
-                    <span className="os-result-value">{story.result}</span>
-                    {story.resultLabel && (
-                      <span className="os-result-label">{story.resultLabel}</span>
-                    )}
-                  </p>
-                )}
-
-                <h3 className="mt-5 flex-1 text-lg font-medium leading-snug">{story.hook}</h3>
-
-                <span className="card-link mt-6 group-hover:text-text">
-                  view pull request
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                <span className="wall-company">{entry.company}</span>
+                <span className="wall-num">
+                  #{entry.number} · {entry.repoName}
+                </span>
+                <span className="wall-hook">{entry.story?.hook ?? entry.title}</span>
+                <span className="wall-foot">
+                  <Stamp entry={entry} />
+                  <span className="wall-date">{entry.date}</span>
                 </span>
               </motion.a>
-            );
-          })}
+            ))}
+          </AnimatePresence>
         </motion.div>
 
-        {/* everything else, folded away until asked for */}
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <button
-            type="button"
-            className="pill"
-            aria-expanded={showAll}
-            aria-controls="os-ledger"
-            onClick={() => setShowAll((open) => !open)}
-          >
-            {showAll ? "hide the list" : `see all ${view.ledger.length} pull requests`}
-            <ChevronDown
-              size={18}
-              className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`}
-            />
-          </button>
           <span className="os-live">
             <span className="os-live-dot" aria-hidden="true" />
             {view.source === "live" ? "live from GitHub" : "from GitHub"} · {view.asOf}
           </span>
+          <a
+            href={`https://github.com/pulls?q=is%3Apr+author%3A${personal.githubHandle}+is%3Apublic`}
+            target="_blank"
+            rel="noreferrer"
+            className="card-link hover:text-text"
+            data-cursor="hover"
+          >
+            check them on github <ArrowUpRight size={16} />
+          </a>
         </div>
-
-        <ul className="os-ledger mt-6" id="os-ledger" hidden={!showAll}>
-          {view.ledger.map((entry) => (
-            <li key={entry.key}>
-              <a
-                href={entry.url}
-                target="_blank"
-                rel="noreferrer"
-                className="os-row group"
-                data-cursor="hover"
-              >
-                <StatusChip entry={entry} />
-                <span className="os-row-company">{entry.company}</span>
-                <span className="os-row-text">{entry.story?.hook ?? entry.title}</span>
-                <span className="os-row-meta">
-                  {entry.repoName} #{entry.number} · {entry.date}
-                </span>
-                <ArrowUpRight
-                  size={16}
-                  className="os-row-arrow transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            </li>
-          ))}
-          <li className="pt-5">
-            <a
-              href={`https://github.com/pulls?q=is%3Apr+author%3A${personal.githubHandle}+is%3Apublic`}
-              target="_blank"
-              rel="noreferrer"
-              className="card-link hover:text-text"
-              data-cursor="hover"
-            >
-              check them on github <ArrowUpRight size={16} />
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
   );

@@ -8,6 +8,10 @@ import {
   FileSearch,
   Bot,
   Wallet,
+  Gauge,
+  Plug,
+  ShieldCheck,
+  Rocket,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/lib/data";
@@ -23,6 +27,10 @@ export const iconMap: Record<IconName, LucideIcon> = {
   fileSearch: FileSearch,
   bot: Bot,
   wallet: Wallet,
+  gauge: Gauge,
+  plug: Plug,
+  shield: ShieldCheck,
+  rocket: Rocket,
 };
 
 export function getIcon(name: IconName): LucideIcon {

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 import { navCta, navLinks, personal } from "@/lib/data";
 import { easeOutExpo } from "@/lib/motion";
+import { openContact } from "@/lib/contact";
 
 /**
  * Floating pill nav: always in thumb reach on a phone, with the "hire me"
@@ -85,9 +86,9 @@ export function Nav() {
           <ThemeToggle />
         </span>
 
-        <a href={navCta.href} className="nav-cta">
+        <button type="button" onClick={openContact} className="nav-cta">
           {navCta.label}
-        </a>
+        </button>
       </nav>
     </motion.header>
   );

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Udit Sharma - AI Engineer · Agents, RAG & Voice AI";
+export const alt = "Udit Sharma - AI Engineer · Agents, Evals & RAG";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             AI Engineer
           </div>
           <div style={{ fontSize: 38, color: "#aaaaaa", letterSpacing: "-0.01em" }}>
-            AI agents · RAG · MCP · Voice AI, built for production
+            AI agents · evals · RAG · MCP, built for production
           </div>
         </div>
 

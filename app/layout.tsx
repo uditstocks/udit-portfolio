@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/chrome/nav";
+import { ContactDialog } from "@/components/chrome/contact-dialog";
 import { Cursor } from "@/components/chrome/cursor";
 import { Grain } from "@/components/chrome/grain";
 import { Preloader } from "@/components/chrome/preloader";
@@ -26,12 +27,12 @@ const display = Bricolage_Grotesque({
 });
 
 const description =
-  "Udit Sharma, AI engineer: AI agents, RAG and voice assistants for production. Fixes merged at LangChain, Meta, Microsoft, AG2 and Unsloth. Open to remote AI engineer roles.";
+  "Udit Sharma, AI engineer: AI agents, agent evals and RAG for production. Fixes merged at LangChain, Meta, Microsoft, AG2 and Unsloth.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(personal.siteUrl),
   title: {
-    default: "Udit Sharma - AI Engineer · Agents, RAG & Voice AI",
+    default: "Udit Sharma - AI Engineer · Agents, Evals & RAG",
     template: "%s · Udit Sharma",
   },
   description,
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     "LangGraph",
     "RAG",
     "MCP",
-    "Voice AI",
+    "Agent Evals",
     "Open Source",
     "Python",
     "Remote AI Engineer",
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: personal.siteUrl,
     siteName: `${personal.name} - Portfolio`,
-    title: "Udit Sharma - AI Engineer · Agents, RAG & Voice AI",
+    title: "Udit Sharma - AI Engineer · Agents, Evals & RAG",
     description,
   },
   twitter: {
@@ -112,7 +113,7 @@ const jsonLd = {
     "Multi-Agent Systems",
     "Retrieval-Augmented Generation",
     "Model Context Protocol",
-    "Voice AI",
+    "AI Agent Evaluation",
     "LangChain",
     "LangGraph",
     "Python",
@@ -147,6 +148,7 @@ export default function RootLayout({
           <ScrollProgress />
           <Preloader />
           <Nav />
+          <ContactDialog />
           <main>{children}</main>
         </Providers>
       </body>

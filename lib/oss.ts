@@ -44,6 +44,8 @@ export interface OssStory {
   resultLabel?: string;
   /** Featured cards are shown large, in this order (1 first). */
   featured?: number;
+  /** Card colour for featured fixes. */
+  accent?: string;
 }
 
 export const ossStories: OssStory[] = [
@@ -52,6 +54,7 @@ export const ossStories: OssStory[] = [
     repo: "langchain-ai/langchain",
     number: 41023,
     featured: 1,
+    accent: "#5eead4",
     hook: "An agent re-ran tool calls that a human had already rejected.",
     result: "150k+",
     resultLabel: "GitHub stars on the repo",
@@ -60,6 +63,7 @@ export const ossStories: OssStory[] = [
     repo: "microsoft/FLAML",
     number: 1693,
     featured: 2,
+    accent: "#7dd3fc",
     hook: "A default classifier gave wrong answers with text columns and crashed on dates.",
     result: "34% → 100%",
     resultLabel: "accuracy with text columns",
@@ -68,6 +72,7 @@ export const ossStories: OssStory[] = [
     repo: "meta/prophet",
     number: 2803,
     featured: 3,
+    accent: "#a5b4fc",
     hook: "Forecasts silently landed on the wrong dates when the input was not sorted.",
     result: "5 of 6",
     resultLabel: "rows were wrong before the fix",
@@ -76,6 +81,7 @@ export const ossStories: OssStory[] = [
     repo: "ag2ai/ag2",
     number: 3752,
     featured: 4,
+    accent: "#fdba74",
     hook: "A failed tool call came back to the agent as a success.",
     result: "< 2 h",
     resultLabel: "from opened to merged",

@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ArrowUp, ArrowUpRight, FileText, Linkedin } from "lucide-react";
 import { Magnetic } from "@/components/shared/magnetic";
-import { CatSticker } from "@/components/shared/cat-sticker";
 import { LiveClock } from "@/components/shared/live-clock";
 import { ThemeToggle } from "@/components/chrome/theme-toggle";
 import { getIcon } from "@/lib/icons";
+import { openContact } from "@/lib/contact";
 import { contact, contactLinks, personal } from "@/lib/data";
 import { easeOutExpo, lineReveal, staggerContainer, viewportSoft } from "@/lib/motion";
 
@@ -21,25 +21,6 @@ export function Contact({ year }: { year: number }) {
 
   return (
     <section id="contact" className="section contact-section !pb-0 relative">
-      {/* grab and fling the cats; they spring back */}
-      <CatSticker
-        src="/cats/contact.gif"
-        position="right-[5vw] top-[6vh]"
-        size={150}
-        rotate={6}
-        draggable
-        visibilityClass="hidden lg:block"
-      />
-      <CatSticker
-        src="/cats/skills.png"
-        position="right-[4vw] top-[3vh]"
-        size={84}
-        rotate={-10}
-        floatDelay={0.6}
-        draggable
-        visibilityClass="block lg:hidden"
-      />
-
       <div className="container-x">
         <motion.span
           className="eyebrow mb-8 flex w-fit"
@@ -65,9 +46,9 @@ export function Contact({ year }: { year: number }) {
           transition={{ duration: 0.7, ease: easeOutExpo }}
         >
           <Magnetic strength={0.25}>
-            <a href={contact.primaryCta.href} className="pill pill-brand">
+            <button type="button" onClick={openContact} className="pill pill-brand">
               {contact.primaryCta.label} <ArrowUpRight size={18} />
-            </a>
+            </button>
           </Magnetic>
           <Magnetic strength={0.25}>
             <a href={personal.resumeUrl} target="_blank" rel="noreferrer" className="pill">

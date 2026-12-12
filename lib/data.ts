@@ -19,7 +19,11 @@ export type IconName =
   | "trendingUp"
   | "fileSearch"
   | "bot"
-  | "wallet";
+  | "wallet"
+  | "gauge"
+  | "plug"
+  | "shield"
+  | "rocket";
 
 export interface NavLink {
   label: string;
@@ -65,17 +69,18 @@ export const personal = {
   // Drop / overwrite your latest résumé at: public/resume.pdf
   resumeUrl: "/resume.pdf",
   siteUrl: "https://uditsharma.vercel.app",
-  availability: "Open to full-time, remote AI engineer roles. Can start right away.",
-  /** Working hours: shown in the hero and the contact sheet. */
-  hours: "UK, US or any shift your team needs",
+  availability: "Taking on full-time AI engineering roles and select projects.",
+  /** Working hours: shown in the contact sheet. */
+  hours: "Works across UK, US and EU hours.",
   timezoneLabel: "IST",
 } as const;
 
-const hireMe = `mailto:${personal.email}?subject=${encodeURIComponent("AI engineer role")}`;
+/** Email with a ready subject line; Gmail compose for people with no mail app set up. */
+export const mailto = `mailto:${personal.email}?subject=${encodeURIComponent("Let's talk")}`;
+export const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}&su=${encodeURIComponent("Let's talk")}`;
 
 export const hero = {
-  status: "open to work",
-  nameLine: "AI Engineer · India, remote",
+  nameLine: "AI Engineer · agents · evals · RAG",
   /** The name, one line each, set huge. */
   nameLines: ["Udit", "Sharma"],
   pitch: {
@@ -83,17 +88,17 @@ export const hero = {
     highlight: "work in production",
     tail: ", and I fix the frameworks other teams build on.",
   },
-  primaryCta: { label: "hire me", href: hireMe },
+  primaryCta: { label: "let's talk" },
   secondaryCta: { label: "see the work", href: "#work" },
   /** Shown after the two live open-source numbers. */
-  proof: [{ value: "60-70%", label: "lower running cost on a live AI voice assistant" }],
-  /** What the hero cat says when tapped: his hype-man. {merged} = live merged-fix count. */
+  proof: [{ value: "60-70%", label: "lower running cost on a live AI assistant" }],
+  /** What the cat next to the name says when tapped. {merged} = live merged-fix count. */
   catLines: [
     "meow. this man ships.",
     "{merged} merges at AI companies. 0 hairballs.",
     "LangChain, Meta and Microsoft merged his code. I just sit here.",
-    "hire him before someone else does.",
-    "the résumé is one tap away. go on.",
+    "he doesn't do demos. he does production.",
+    "I only sit next to senior engineers.",
   ],
 };
 
@@ -164,23 +169,88 @@ export const projects: Project[] = [
   },
 ];
 
+export interface Skill {
+  title: string;
+  icon: IconName;
+  /** One line: what I do with it. */
+  line: string;
+  tools: string[];
+  accent: string;
+  /** Wide tile in the grid. */
+  wide?: boolean;
+}
+
+/** From the résumé, strongest first. */
+export const skills: Skill[] = [
+  {
+    title: "AI agents",
+    icon: "bot",
+    line: "Multi-agent systems with supervisors, tool calling, state that survives a restart, and a human approval step where it matters.",
+    tools: ["LangGraph", "LangChain", "Multi-agent systems", "Tool calling", "Human-in-the-loop", "Agentic automation"],
+    accent: "#fbbf24",
+    wide: true,
+  },
+  {
+    title: "Agent evals",
+    icon: "gauge",
+    line: "Tracing and evals that show where an agent fails and where the money goes.",
+    tools: ["LangSmith", "Tracing", "Evals", "Cost tuning"],
+    accent: "#34d399",
+  },
+  {
+    title: "RAG",
+    icon: "fileSearch",
+    line: "Retrieval that cites its sources.",
+    tools: ["pgvector", "PageIndex", "Chunking", "Citations"],
+    accent: "#c084fc",
+  },
+  {
+    title: "MCP & tools",
+    icon: "plug",
+    line: "MCP servers and agent payments with hard limits.",
+    tools: ["FastMCP", "OAuth 2.1", "x402"],
+    accent: "#60a5fa",
+  },
+  {
+    title: "Guardrails",
+    icon: "shield",
+    line: "Agents that can't be talked into anything.",
+    tools: ["AI guardrails", "Prompt-injection defence", "Spending caps"],
+    accent: "#f87171",
+  },
+  {
+    title: "Ship it",
+    icon: "rocket",
+    line: "From notebook to production, with CI and containers.",
+    tools: ["Python", "TypeScript", "FastAPI", "PostgreSQL", "Docker", "Kubernetes (basic)", "GitHub Actions"],
+    accent: "#f472b6",
+    wide: true,
+  },
+];
+
+export const skillsCopy = {
+  eyebrow: "stack",
+};
+
 export const openSourceCopy = {
   eyebrow: "proof of work",
   intro:
-    "Bugs I found and fixed in the AI frameworks other teams build on, merged by their maintainers. Status comes live from GitHub.",
+    "Bugs I found and fixed in the AI frameworks other teams build on, merged by their maintainers.",
+  wallTitle: "the wall.",
+  wallIntro: "Every pull request I have opened at an AI company. Live from GitHub.",
 };
 
 export const contact = {
   eyebrow: "contact",
   headline: "Let's build agents that hold up in production.",
-  primaryCta: { label: "email me", href: hireMe },
+  primaryCta: { label: "let's talk" },
   /** The spec sheet under the buttons. */
   rows: [
     { label: "status", value: personal.availability, live: true },
     { label: "based in", value: "Bhopal, India", clockZone: "Asia/Kolkata" },
-    { label: "hours", value: "UK, US or any shift your team needs. No problem with nights." },
-    { label: "now", value: "AI developer at P2P.me, building the Coins.me voice assistant" },
-    { label: "focus", value: "agents · RAG · MCP · voice AI" },
+    { label: "hours", value: personal.hours },
+    { label: "now", value: "AI developer at P2P.me, building the AI assistant in the Coins.me app" },
+    { label: "focus", value: "AI agents · agent evals · RAG · MCP" },
   ],
 };
 
@@ -198,11 +268,12 @@ export const navLinks: NavLink[] = [
   { label: "contact", href: "#contact" },
 ];
 
-export const navCta = { label: "hire me", href: hireMe };
+export const navCta = { label: "let's talk" };
 
 export const sections = {
   work: "selected work",
   openSource: "open source",
+  skills: "what I'm best at.",
   activity: "a year of shipping.",
   contact: "contact",
 } as const;
