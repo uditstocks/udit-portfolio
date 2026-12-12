@@ -1,7 +1,13 @@
 /**
- * Single source of truth for all portfolio content.
- * Populated entirely from Udit Sharma's resume.
- * Edit values here to customise the site - components never hard-code content.
+ * Single source of truth for the portfolio's written content.
+ * Edit values here to change the site; components never hard-code content.
+ *
+ * Keep it short: this is a portfolio, not a résumé. Roles, education and
+ * certifications live in public/resume.pdf.
+ *
+ * Open-source numbers and pull-request status are NOT here: they come live
+ * from GitHub (lib/github.ts), and the one-line story for each fix lives in
+ * lib/oss.ts.
  */
 
 export type IconName =
@@ -10,42 +16,14 @@ export type IconName =
   | "mail"
   | "phone"
   | "fileText"
-  | "mapPin"
-  | "code"
-  | "network"
-  | "boxes"
-  | "cpu"
-  | "wrench"
-  | "graduation"
-  | "award"
   | "trendingUp"
   | "fileSearch"
-  | "gitPullRequest"
-  | "bug"
-  | "bookOpen"
-  | "database";
+  | "bot"
+  | "wallet";
 
 export interface NavLink {
   label: string;
   href: string;
-}
-
-export interface SkillGroup {
-  title: string;
-  icon: IconName;
-  skills: string[];
-  note?: string;
-}
-
-export interface TimelineItem {
-  id: number;
-  period: string;
-  org: string;
-  role: string;
-  location?: string;
-  description: string;
-  bullets?: string[];
-  tag?: string;
 }
 
 export interface Project {
@@ -54,37 +32,15 @@ export interface Project {
   title: string;
   subtitle: string;
   year: string;
+  /** One or two sentences. */
   description: string;
-  highlights: string[];
+  /** One big number for the card, e.g. { value: "599", label: "tests passing" }. */
+  stat?: { value: string; label: string };
   tech: string[];
   github?: string;
   demo?: string;
   icon: IconName;
   accent: string;
-}
-
-export interface OpenSourceItem {
-  id: number;
-  title: string;
-  description: string;
-  meta: string;
-  link: string;
-  icon: IconName;
-}
-
-export interface EducationItem {
-  id: number;
-  period: string;
-  institution: string;
-  degree: string;
-  location: string;
-  detail?: string;
-}
-
-export interface Certification {
-  id: number;
-  issuer: string;
-  items: string[];
 }
 
 export interface ContactLink {
@@ -99,7 +55,6 @@ export const personal = {
   firstName: "Udit",
   monogram: "US",
   role: "AI Engineer",
-  title: "Agentic Ai Systems",
   location: "Bhopal, India",
   email: "uditsharma9981@gmail.com",
   phone: "+91 8602049101",
@@ -109,306 +64,125 @@ export const personal = {
   linkedinHandle: "uditsharma9981",
   // Drop / overwrite your latest résumé at: public/resume.pdf
   resumeUrl: "/resume.pdf",
-  siteUrl: "https://udit-sharma.vercel.app",
-  availability: "available for AI / agentic-engineering roles and open-source collaboration.",
+  siteUrl: "https://uditsharma.vercel.app",
+  availability: "Open to full-time, remote AI engineer roles. Can start right away.",
+  /** Working hours: shown in the hero and the contact sheet. */
+  hours: "UK, US or any shift your team needs",
+  timezoneLabel: "IST",
 } as const;
 
+const hireMe = `mailto:${personal.email}?subject=${encodeURIComponent("AI engineer role")}`;
+
 export const hero = {
-  headline: "Hey, i'm Udit",
-  subHeadline:
-    "i build production-grade agentic AI systems - multi-agent orchestration, RAG pipelines, LLMOps, and workflows that actually ship.",
-  currentlyLabel: "currently",
-  currently: [
-    "AI developer @ node and edges llp",
-    "open-source contributor @ langchain",
+  status: "open to work",
+  nameLine: "AI Engineer · India, remote",
+  /** The name, one line each, set huge. */
+  nameLines: ["Udit", "Sharma"],
+  pitch: {
+    lead: "I build AI agents that ",
+    highlight: "work in production",
+    tail: ", and I fix the frameworks other teams build on.",
+  },
+  primaryCta: { label: "hire me", href: hireMe },
+  secondaryCta: { label: "see the work", href: "#work" },
+  /** Shown after the two live open-source numbers. */
+  proof: [{ value: "60-70%", label: "lower running cost on a live AI voice assistant" }],
+  /** What the hero cat says when tapped: his hype-man. {merged} = live merged-fix count. */
+  catLines: [
+    "meow. this man ships.",
+    "{merged} merges at AI companies. 0 hairballs.",
+    "LangChain, Meta and Microsoft merged his code. I just sit here.",
+    "hire him before someone else does.",
+    "the résumé is one tap away. go on.",
   ],
 };
 
-export const about = {
-  label: "about",
-  lines: [
-    "i'm an agentic-AI engineer building production-grade autonomous systems - MCP servers, multi-agent orchestration, RAG and retrieval pipelines, and LLM workflow design.",
-    "i've shipped real-world AI systems end-to-end and landed merged pull requests in LangChain's official documentation - a site used by thousands of developers.",
-    "right now i'm going deep on the x402 agent economy - the payment rails that let autonomous agents transact with each other.",
-    "Open to AI Engineering roles | AI Consultancy | Technical collaborations.",
-  ],
-  facts: [
-    { label: "based in", value: "Bhopal, India" },
-    { label: "focus", value: "Agentic Systems · MCP · Retrieval" },
-    { label: "languages", value: "English · Hindi" },
-    { label: "interests", value: "Agentic AI · Stock Markets Equity research · Company financials" },
-  ],
+export const receipts = {
+  eyebrow: "receipts",
+  title: "proof, not promises.",
+  mergedLabel: "merged",
+  reviewLabel: "in review",
 };
-
-export const skillGroups: SkillGroup[] = [
-  {
-    title: "Languages",
-    icon: "code",
-    skills: ["Python (primary)", "TypeScript", "SQL"],
-    note: "Familiar: JavaScript · React · Rust",
-  },
-  {
-    title: "Agents & MCP",
-    icon: "network",
-    skills: [
-      "MCP Server Development",
-      "FastMCP",
-      "MCP Tools / Resources / Prompts",
-      "stdio & Streamable HTTP Transports",
-      "OAuth 2.1 Remote MCP",
-      "x402 Agent Economy",
-      "LangGraph Multi-Agent Orchestration",
-      "Supervisor & Sub-Agent Handoffs",
-      "HITL Interrupts & Checkpointing",
-      "LangChain",
-      "LlamaIndex",
-      "CrewAI",
-      "Pydantic AI",
-      "Agno",
-      "LangServe",
-      "Tool & Function Calling",
-      "AI Assistants & Copilots",
-      "Agentic AI System Design",
-      "Multi-Agent Systems",
-      "Memory Systems",
-      "Parallel Agent Execution",
-    ],
-    note: "Exploring: Claude Agent SDK · Agent Skills",
-  },
-  {
-    title: "LLM Engineering",
-    icon: "boxes",
-    skills: [
-      "Context Engineering",
-      "Structured Outputs",
-      "LLM Evaluation",
-      "Tracing & Observability (LangSmith, Langfuse)",
-      "Guardrails & Prompt-Injection Defense",
-      "Responsible AI",
-      "Fine-Tuning",
-      "Model Routing for Cost & Latency",
-      "OpenAI-Compatible APIs",
-      "Async Python (asyncio)",
-      "LLM Workflow Orchestration",
-      "Production-Grade AI Apps",
-    ],
-  },
-  {
-    title: "Retrieval",
-    icon: "fileSearch",
-    skills: [
-      "Retrieval-Augmented Generation (RAG)",
-      "Hybrid Search",
-      "Hybrid RAG Pipelines",
-      "Reranking",
-      "Chunking",
-      "Vector Databases",
-      "pgvector",
-      "FAISS",
-    ],
-  },
-  {
-    title: "Models",
-    icon: "cpu",
-    skills: [
-      "Anthropic Claude",
-      "Google Gemini",
-      "NVIDIA NIM (Nemotron, Llama)",
-      "Groq",
-      "OpenRouter",
-      "Ollama",
-      "Hugging Face",
-    ],
-    note: "Exploring: OpenClaw",
-  },
-  {
-    title: "Backend & Infra",
-    icon: "wrench",
-    skills: [
-      "FastAPI (REST APIs)",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Alembic",
-      "OAuth 2.1 / JWT",
-      "Docker",
-      "Kubernetes (basic)",
-      "Railway Deployment",
-      "Git",
-      "GitHub Actions",
-      "CI/CD",
-      "pytest (unit & integration)",
-    ],
-  },
-];
-
-export const experience: TimelineItem[] = [
-  {
-    id: 1,
-    period: "Jun 2026 - Present",
-    org: "Node and Edges LLP",
-    role: "AI Developer Intern",
-    tag: "current",
-    description:
-      "Designing multi-agent architectures and developing AI features end to end, alongside AI advisory work for the team and its stakeholders.",
-    bullets: [
-      "Developing AI features end to end - requirements and implementation through tests, documentation and code review - including two reviewed and merged pull requests to mcplint, the company's MCP security linter.",
-      "Providing high-level AI advisory and consultancy to the team and stakeholders - evaluating frameworks and tooling, recommending architectures, and translating business requirements into technical plans and delivery timelines.",
-      "Working within a disciplined engineering workflow - version control, code review and CI/CD - to ship reliable, maintainable and observable AI features.",
-    ],
-  },
-  {
-    id: 2,
-    period: "Jun 2026 - Present",
-    org: "P2P.me",
-    role: "Developer Relations Engineer · Forge-Guild Cipher",
-    tag: "current",
-    description:
-      "Part-time and remote - contributing code, technical documentation and client communication across P2P.me's open-source repositories.",
-    bullets: [
-      "Contributing code to P2P.me's open-source p2pkit and payment-integrator repositories, alongside technical documentation, reproducible bug reports and localization - with weekly written progress reports and deliverables kept on schedule.",
-      "Taking part in international team and client meetings, owning client communication and follow-ups across time zones in a distributed team.",
-    ],
-  },
-  {
-    id: 3,
-    period: "Ongoing",
-    org: "LangChain",
-    role: "Open-Source Contributor · langchain-ai/docs",
-    description:
-      "Five merged pull requests to LangChain's official documentation, used by thousands of developers worldwide.",
-    bullets: [
-      "Authored a comprehensive PGVectorStore vs. PGVector comparison and documented LangGraph's lifecycle methods.",
-      "Diagnosed and surgically fixed a repo-wide CI outage, restoring reliable builds for every contributor.",
-    ],
-  },
-];
 
 export const projects: Project[] = [
   {
     id: 1,
     index: "01",
-    title: "Trinetra Capital AI",
-    subtitle: "Multi-Agent Trading MCP Server",
+    title: "AgentGOD",
+    subtitle: "Self-extending agent system",
     year: "2026",
     description:
-      "An MCP server for equity research and human-approved trading on NSE/BSE - a multi-agent trading system Claude and ChatGPT drive directly, with the host model reasoning while the server stays deterministic.",
-    highlights: [
-      "19 tools, 3 resources and 3 prompts - no model call and no model key on the server, which hands back indicator-level reasoning traces instead.",
-      "Human-in-the-loop on every simulated trade - two-step orders (a preview, then a single-use expiring token) that pause for explicit approve/reject, and exactly one tool can place a trade.",
-      "Caps, daily limits, kill switch and trading mode are enforced in the service layer, never from tool arguments - so no host call can bypass them.",
-      "Hash-chained audit log and an AES-256-GCM encrypted credential vault.",
-      "Replaced an earlier LangGraph supervisor CLI once the host model made it redundant - that CLI ran on ~10× fewer tokens per run (≈60K → ≈6K), traced end-to-end in LangSmith.",
-    ],
-    tech: ["Python", "MCP", "LangChain", "LangSmith", "Docker"],
-    github: "https://github.com/uditstocks/Trinetra-Capital-AI",
-    icon: "trendingUp",
-    accent: "#3b82f6",
+      "One permanent agent that writes the specialist agents each task needs as real Python files, runs them, merges their answers, then deletes them.",
+    stat: { value: "599", label: "tests passing" },
+    tech: ["Python", "Claude API", "LangChain"],
+    github: "https://github.com/uditstocks/AgentGOD",
+    demo: "https://agentgod.space",
+    icon: "bot",
+    accent: "#fbbf24",
   },
   {
     id: 2,
     index: "02",
-    title: "VectorlessRAG",
-    subtitle: "Vectorless RAG on VectifyAI's PageIndex",
+    title: "Agent wallet",
+    subtitle: "Safe USDC payments for AI agents",
     year: "2026",
     description:
-      "Document Q&A with no vector database and no embeddings - a four-stage query pipeline built on top of VectifyAI's open-source PageIndex TOC-tree indexer, with the upstream indexing kept intact.",
-    highlights: [
-      "A four-stage query pipeline - Librarian, Navigator, Reader, Generator - carries a question from the TOC tree to a cited answer, with human confirm / override / skip at every stage.",
-      "An LLM selects the pages and states its reasoning - dropping the embedding model and vector store entirely, and with them a whole layer of infra, cost and setup.",
-      "Every answer comes back with page-level citations or an explicit refusal, and malformed model output is parsed defensively rather than trusted.",
-      "All model calls routed through LiteLLM to NVIDIA NIM.",
-      "Evaluation docs state what is measured - indexing accuracy through upstream's verify_toc gate - and what is not yet: recall@k, faithfulness, latency.",
-    ],
-    tech: ["Python", "PageIndex", "LangChain", "LiteLLM", "NVIDIA NIM", "RAG", "Retrieval"],
-    github: "https://github.com/uditstocks/PageIndex",
-    icon: "fileSearch",
-    accent: "#10b981",
+      "An AI agent asks to pay; a key that lives only in the user's browser signs, and Solana itself enforces the spending cap.",
+    stat: { value: "0", label: "keys on the server" },
+    tech: ["TypeScript", "Solana", "Fastify", "Web Crypto"],
+    github: "https://github.com/uditstocks/self-custody-agentic-wallet",
+    icon: "wallet",
+    accent: "#34d399",
   },
   {
     id: 3,
     index: "03",
-    title: "ARES",
-    subtitle: "Autonomous Research & Multi-Agent Evaluation Engine",
-    year: "2025",
+    title: "Trinetra Capital AI",
+    subtitle: "Multi-agent trading assistant",
+    year: "2026",
     description:
-      "A multi-agent research engine that simulates a research team - parallel analyst personas run source-grounded interviews, synthesised into cited reports.",
-    highlights: [
-      "Parallel analyst personas run concurrent, source-grounded interviews via a map-reduce flow.",
-      "Stateful LangGraph runs with SQLite checkpointing - fully resumable from the last step.",
-      "Every answer carries inline citations (Wikipedia / DuckDuckGo) - no hallucination.",
-    ],
-    tech: ["Python", "LangGraph", "LangChain", "NVIDIA NIM", "Ollama", "SQLite", "Tavily"],
-    github: "https://github.com/uditstocks/ARES",
-    icon: "network",
-    accent: "#a855f7",
-  },
-];
-
-export const openSource: OpenSourceItem[] = [
-  {
-    id: 1,
-    title: "PGVectorStore vs. PGVector",
-    description:
-      "Authored a comprehensive comparison for the official docs, clarifying the architectural trade-offs and helping developers choose the right Postgres-backed vector store.",
-    meta: "PR #3742",
-    link: "https://github.com/langchain-ai/docs/pull/3742",
-    icon: "database",
-  },
-  {
-    id: 2,
-    title: "LangGraph lifecycle methods",
-    description:
-      "Documented the previously-undocumented set_entry_point and set_finish_point methods, enabling developers to build graph-based agent workflows correctly without trial-and-error.",
-    meta: "PR #3833",
-    link: "https://github.com/langchain-ai/docs/pull/3833",
-    icon: "bookOpen",
-  },
-  {
-    id: 3,
-    title: "delete_old_messages fix",
-    description:
-      "Corrected a misleading example in the message-management docs, preventing developers from shipping broken message-retention logic to production.",
-    meta: "PR #4009",
-    link: "https://github.com/langchain-ai/docs/pull/4009",
-    icon: "gitPullRequest",
+      "A supervisor and specialist agents research Indian stocks and place orders through Groww, with a hard cap on every order.",
+    stat: { value: "100%", label: "of orders wait for a human OK" },
+    tech: ["Python", "LangGraph", "NVIDIA NIM"],
+    github: "https://github.com/uditstocks/Trinetra-Capital-AI",
+    icon: "trendingUp",
+    accent: "#60a5fa",
   },
   {
     id: 4,
-    title: "Repo-wide CI outage fix",
+    index: "04",
+    title: "VectorlessRAG",
+    subtitle: "RAG with no vector database",
+    year: "2026",
     description:
-      "Diagnosed a critical CI outage affecting every contributor - a deprecated Vale Snap package failing mid-build - and shipped a version-pinned binary fix that passed CI on the first attempt.",
-    meta: "Issue #3837 · PR #3841",
-    link: "https://github.com/langchain-ai/docs/pull/3841",
-    icon: "bug",
+      "Document Q&A where an LLM reads the document's own table of contents to pick the right pages, then answers with page citations.",
+    stat: { value: "0", label: "embeddings or vector stores" },
+    tech: ["Python", "PageIndex", "LiteLLM"],
+    github: "https://github.com/uditstocks/PageIndex",
+    icon: "fileSearch",
+    accent: "#c084fc",
   },
 ];
 
-export const education: EducationItem[] = [
-  {
-    id: 1,
-    period: "Expected 2027",
-    institution: "Technocrats Institute of Technology",
-    degree: "B.Tech, Artificial Intelligence",
-    location: "Bhopal, India",
-    detail:
-      "Specialization in AI & Computer Science Engineering. Coursework: Agentic AI, Generative AI, RAG Systems, LLM Workflow Design, Python, NLP, Data Structures & Algorithms.",
-  },
-  {
-    id: 2,
-    period: "2023",
-    institution: "Maria Mata Sr. Sec. School",
-    degree: "Senior Secondary (Class XII)",
-    location: "Chhatarpur, India",
-  },
-];
+export const openSourceCopy = {
+  eyebrow: "proof of work",
+  intro:
+    "Bugs I found and fixed in the AI frameworks other teams build on, merged by their maintainers. Status comes live from GitHub.",
+};
 
-export const certifications: Certification[] = [
-  { id: 1, issuer: "IBM", items: ["Generative AI", "Artificial Intelligence Fundamentals"] },
-  { id: 2, issuer: "Red Hat", items: ["AI Foundations Technologist Certificate"] },
-  { id: 3, issuer: "LangChain", items: ["Foundations to LangGraph"] },
-  { id: 4, issuer: "CrewAI", items: ["AI Agents System"] },
-  { id: 5, issuer: "Cisco", items: ["Python Essentials 1", "Python Essentials 2"] },
-];
+export const contact = {
+  eyebrow: "contact",
+  headline: "Let's build agents that hold up in production.",
+  primaryCta: { label: "email me", href: hireMe },
+  /** The spec sheet under the buttons. */
+  rows: [
+    { label: "status", value: personal.availability, live: true },
+    { label: "based in", value: "Bhopal, India", clockZone: "Asia/Kolkata" },
+    { label: "hours", value: "UK, US or any shift your team needs. No problem with nights." },
+    { label: "now", value: "AI developer at P2P.me, building the Coins.me voice assistant" },
+    { label: "focus", value: "agents · RAG · MCP · voice AI" },
+  ],
+};
 
 export const contactLinks: ContactLink[] = [
   { label: "github", href: personal.github, icon: "github", external: true },
@@ -419,24 +193,20 @@ export const contactLinks: ContactLink[] = [
 ];
 
 export const navLinks: NavLink[] = [
-  { label: "about", href: "#about" },
   { label: "work", href: "#work" },
-  { label: "experience", href: "#experience" },
+  { label: "open source", href: "#open-source" },
   { label: "contact", href: "#contact" },
 ];
 
-export const quote = {
-  text: "Wise men learn more from fools than fools from the wise.",
-  author: "Cato the Elder",
-} as const;
+export const navCta = { label: "hire me", href: hireMe };
 
 export const sections = {
-  about: "about",
-  skills: "skills",
-  experience: "experience",
   work: "selected work",
   openSource: "open source",
-  education: "education",
-  certifications: "certifications",
+  activity: "a year of shipping.",
   contact: "contact",
 } as const;
+
+export const activityCopy = {
+  eyebrow: "activity",
+};

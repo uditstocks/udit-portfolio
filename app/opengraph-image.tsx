@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Udit Sharma - AI Engineer · Agentic Systems & LLM Orchestration";
+export const alt = "Udit Sharma - AI Engineer · Agents, RAG & Voice AI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,13 +54,13 @@ export default function OpengraphImage() {
             AI Engineer
           </div>
           <div style={{ fontSize: 38, color: "#aaaaaa", letterSpacing: "-0.01em" }}>
-            Agentic Systems · Multi-Agent Orchestration · RAG · LLM Workflows
+            AI agents · RAG · MCP · Voice AI, built for production
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#888" }}>
           <span>github.com/uditstocks</span>
-          <span>Open-source contributor · LangChain</span>
+          <span>Fixes merged at LangChain · Meta · Microsoft · AG2 · Unsloth</span>
         </div>
       </div>
     ),

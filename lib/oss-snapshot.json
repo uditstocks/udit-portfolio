@@ -1,0 +1,356 @@
+{
+  "fetchedAt": "2026-12-11T10:48:52.432Z",
+  "prs": [
+    {
+      "repo": "meta/Ax",
+      "number": 5337,
+      "title": "Treat only a standalone baseline as a relative outcome constraint",
+      "state": "open",
+      "createdAt": "2026-12-06T09:47:28Z",
+      "mergedAt": null,
+      "url": "https://github.com/meta/Ax/pull/5337"
+    },
+    {
+      "repo": "elevenlabs/elevenlabs-python",
+      "number": 961,
+      "title": "fix: respect inherited TypedDict totality in @client_tool schemas",
+      "state": "open",
+      "createdAt": "2026-12-06T09:41:59Z",
+      "mergedAt": null,
+      "url": "https://github.com/elevenlabs/elevenlabs-python/pull/961"
+    },
+    {
+      "repo": "lightly-ai/lightly",
+      "number": 2121,
+      "title": "fix(data): keep each image paired with its filename in dump",
+      "state": "open",
+      "createdAt": "2026-12-06T09:31:29Z",
+      "mergedAt": null,
+      "url": "https://github.com/lightly-ai/lightly/pull/2121"
+    },
+    {
+      "repo": "meta/prophet",
+      "number": 2809,
+      "title": "fix: use only ds to find the last date before a gap in generate_cutoffs",
+      "state": "open",
+      "createdAt": "2026-12-06T09:30:35Z",
+      "mergedAt": null,
+      "url": "https://github.com/meta/prophet/pull/2809"
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "number": 10238,
+      "title": "fix(task): type input_files specs by their content",
+      "state": "open",
+      "createdAt": "2026-12-04T18:49:32Z",
+      "mergedAt": null,
+      "url": "https://github.com/crewAIInc/crewAI/pull/10238"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "number": 21425,
+      "title": "Studio Hub: show inline data: image icons in model cards",
+      "state": "merged",
+      "createdAt": "2026-12-04T18:35:00Z",
+      "mergedAt": "2026-12-07T12:33:04Z",
+      "url": "https://github.com/unslothai/unsloth/pull/21425"
+    },
+    {
+      "repo": "meta/prophet",
+      "number": 2803,
+      "title": "fix: keep regressor_predictor forecasts on their own dates when predict input is unsorted",
+      "state": "merged",
+      "createdAt": "2026-12-04T18:32:34Z",
+      "mergedAt": "2026-12-05T08:37:45Z",
+      "url": "https://github.com/meta/prophet/pull/2803"
+    },
+    {
+      "repo": "pydantic/logfire",
+      "number": 3008,
+      "title": "Record each choice of a streamed OpenAI text completion separately",
+      "state": "open",
+      "createdAt": "2026-12-04T18:21:46Z",
+      "mergedAt": null,
+      "url": "https://github.com/pydantic/logfire/pull/3008"
+    },
+    {
+      "repo": "lightly-ai/labelformat",
+      "number": 106,
+      "title": "Decode compressed RLE masks in COCO and YouTube-VIS input",
+      "state": "open",
+      "createdAt": "2026-12-04T18:07:26Z",
+      "mergedAt": null,
+      "url": "https://github.com/lightly-ai/labelformat/pull/106"
+    },
+    {
+      "repo": "ag2ai/ag2",
+      "number": 3769,
+      "title": "fix(nlip): send structured tool results as JSON",
+      "state": "open",
+      "createdAt": "2026-12-02T23:25:43Z",
+      "mergedAt": null,
+      "url": "https://github.com/ag2ai/ag2/pull/3769"
+    },
+    {
+      "repo": "microsoft/FLAML",
+      "number": 1693,
+      "title": "fix(default): transform features once in forest classifier predict",
+      "state": "merged",
+      "createdAt": "2026-12-02T23:06:42Z",
+      "mergedAt": "2026-12-04T01:27:33Z",
+      "url": "https://github.com/microsoft/FLAML/pull/1693"
+    },
+    {
+      "repo": "ag2ai/ag2",
+      "number": 3768,
+      "title": "fix(a2a): send structured tool results as JSON",
+      "state": "open",
+      "createdAt": "2026-12-02T23:05:49Z",
+      "mergedAt": null,
+      "url": "https://github.com/ag2ai/ag2/pull/3768"
+    },
+    {
+      "repo": "ag2ai/ag2",
+      "number": 3752,
+      "title": "fix(a2a): keep tool errors with an empty message as errors",
+      "state": "merged",
+      "createdAt": "2026-12-01T17:44:00Z",
+      "mergedAt": "2026-12-01T19:30:36Z",
+      "url": "https://github.com/ag2ai/ag2/pull/3752"
+    },
+    {
+      "repo": "microsoft/semantic-kernel",
+      "number": 14960,
+      "title": "Python: Reset group chat manager state on each orchestration invocation",
+      "state": "open",
+      "createdAt": "2026-12-01T17:28:55Z",
+      "mergedAt": null,
+      "url": "https://github.com/microsoft/semantic-kernel/pull/14960"
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "number": 10098,
+      "title": "fix(task): wrap input_files path strings in typed file inputs",
+      "state": "open",
+      "createdAt": "2026-12-01T17:17:57Z",
+      "mergedAt": null,
+      "url": "https://github.com/crewAIInc/crewAI/pull/10098"
+    },
+    {
+      "repo": "NVIDIA/Model-Optimizer",
+      "number": 3523,
+      "title": "Apply trt_plugins_precision casts to every listed custom op",
+      "state": "open",
+      "createdAt": "2026-11-22T19:06:28Z",
+      "mergedAt": null,
+      "url": "https://github.com/NVIDIA/Model-Optimizer/pull/3523"
+    },
+    {
+      "repo": "NVIDIA/earth2studio",
+      "number": 1417,
+      "title": "Keep IO time labels that nanoseconds cannot hold",
+      "state": "open",
+      "createdAt": "2026-11-22T18:27:45Z",
+      "mergedAt": null,
+      "url": "https://github.com/NVIDIA/earth2studio/pull/1417"
+    },
+    {
+      "repo": "huggingface/Mongoku",
+      "number": 197,
+      "title": "Open and delete documents whose _id is a number",
+      "state": "open",
+      "createdAt": "2026-11-18T18:59:59Z",
+      "mergedAt": null,
+      "url": "https://github.com/huggingface/Mongoku/pull/197"
+    },
+    {
+      "repo": "node-and-edge/mcplint",
+      "number": 3,
+      "title": "Release 0.1.0: demo server, pre-commit hooks, CI and packaging",
+      "state": "merged",
+      "createdAt": "2026-10-06T13:10:40Z",
+      "mergedAt": "2026-10-06T15:24:20Z",
+      "url": "https://github.com/node-and-edge/mcplint/pull/3"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "number": 41023,
+      "title": "fix(langchain): run only pending tool calls on `jump_to=\"tools\"`",
+      "state": "merged",
+      "createdAt": "2026-10-03T18:11:10Z",
+      "mergedAt": "2026-12-09T20:15:09Z",
+      "url": "https://github.com/langchain-ai/langchain/pull/41023"
+    },
+    {
+      "repo": "GodOfAgents/VAMS-Frontend",
+      "number": 6,
+      "title": "Redesign the frontend with a monochrome theme and a new motion system",
+      "state": "closed",
+      "createdAt": "2026-09-28T20:44:34Z",
+      "mergedAt": null,
+      "url": "https://github.com/GodOfAgents/VAMS-Frontend/pull/6"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "number": 40759,
+      "title": "fix(core): key un-indexed `tool_call` blocks by `id` in v3 streams",
+      "state": "closed",
+      "createdAt": "2026-09-22T12:16:33Z",
+      "mergedAt": null,
+      "url": "https://github.com/langchain-ai/langchain/pull/40759"
+    },
+    {
+      "repo": "p2pdotme/payment-integrators",
+      "number": 107,
+      "title": "Ask for usdcThroughIntegrator, the one required field the template never asked for",
+      "state": "open",
+      "createdAt": "2026-09-22T07:18:59Z",
+      "mergedAt": null,
+      "url": "https://github.com/p2pdotme/payment-integrators/pull/107"
+    },
+    {
+      "repo": "uditstocks/AgentGOD",
+      "number": 4,
+      "title": "Harden Agent Execution, Eliminate Sandbox Escapes & Prevent Zombie Agents",
+      "state": "merged",
+      "createdAt": "2026-09-06T10:55:39Z",
+      "mergedAt": "2026-09-06T10:57:09Z",
+      "url": "https://github.com/uditstocks/AgentGOD/pull/4"
+    },
+    {
+      "repo": "uditstocks/AgentGOD",
+      "number": 3,
+      "title": "Feat/conversational and capabilities",
+      "state": "merged",
+      "createdAt": "2026-09-04T11:09:43Z",
+      "mergedAt": "2026-09-04T11:11:00Z",
+      "url": "https://github.com/uditstocks/AgentGOD/pull/3"
+    },
+    {
+      "repo": "node-and-edge/mcplint",
+      "number": 2,
+      "title": "Add live-server, config and CI input/output paths",
+      "state": "merged",
+      "createdAt": "2026-09-03T07:29:53Z",
+      "mergedAt": "2026-09-08T08:38:01Z",
+      "url": "https://github.com/node-and-edge/mcplint/pull/2"
+    },
+    {
+      "repo": "node-and-edge/mcplint",
+      "number": 1,
+      "title": "Complete the rule set: four new rules, plus pin and diff",
+      "state": "merged",
+      "createdAt": "2026-09-03T06:38:46Z",
+      "mergedAt": "2026-09-08T08:37:15Z",
+      "url": "https://github.com/node-and-edge/mcplint/pull/1"
+    },
+    {
+      "repo": "uditstocks/AgentGOD",
+      "number": 2,
+      "title": "Answer conversation directly, and stop the library poisoning itself",
+      "state": "merged",
+      "createdAt": "2026-08-25T20:02:47Z",
+      "mergedAt": "2026-08-25T20:03:37Z",
+      "url": "https://github.com/uditstocks/AgentGOD/pull/2"
+    },
+    {
+      "repo": "uditstocks/AgentGOD",
+      "number": 1,
+      "title": "Title: Redesign the terminal experience: live agent board, event-driven UI, graceful degradation",
+      "state": "merged",
+      "createdAt": "2026-08-25T18:54:28Z",
+      "mergedAt": "2026-08-25T18:56:12Z",
+      "url": "https://github.com/uditstocks/AgentGOD/pull/1"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 4727,
+      "title": "docs(sql-agent): stop shadowing the @tool decorator in the tools loop",
+      "state": "merged",
+      "createdAt": "2026-07-04T21:53:48Z",
+      "mergedAt": "2026-07-26T09:56:45Z",
+      "url": "https://github.com/langchain-ai/docs/pull/4727"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 4726,
+      "title": "docs(integrations): fix Text Embeddings Inference guide for langchain-huggingface URL rejection",
+      "state": "merged",
+      "createdAt": "2026-07-04T21:35:32Z",
+      "mergedAt": "2026-07-26T16:44:26Z",
+      "url": "https://github.com/langchain-ai/docs/pull/4726"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 4724,
+      "title": "docs(langchain): add \"Chunk documents for retrieval\" guide",
+      "state": "merged",
+      "createdAt": "2026-07-04T21:04:08Z",
+      "mergedAt": "2026-11-19T15:21:37Z",
+      "url": "https://github.com/langchain-ai/docs/pull/4724"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 4723,
+      "title": "docs(langchain): add \"Improve retrieval quality\" guide",
+      "state": "merged",
+      "createdAt": "2026-07-04T20:39:13Z",
+      "mergedAt": "2026-11-19T16:36:18Z",
+      "url": "https://github.com/langchain-ai/docs/pull/4723"
+    },
+    {
+      "repo": "kan9667/sakhi-ai",
+      "number": 4,
+      "title": "Fix multilingual pipeline, SOS-over-voice, mandi state, and secret/CORS hygiene",
+      "state": "merged",
+      "createdAt": "2026-06-22T11:36:35Z",
+      "mergedAt": "2026-06-22T11:39:14Z",
+      "url": "https://github.com/kan9667/sakhi-ai/pull/4"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 4009,
+      "title": "docs: fix delete_old_messages example to properly demonstrate deletion effect",
+      "state": "merged",
+      "createdAt": "2026-05-14T18:05:08Z",
+      "mergedAt": "2026-05-29T12:37:28Z",
+      "url": "https://github.com/langchain-ai/docs/pull/4009"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 3841,
+      "title": "ci: replace deprecated vale snap with binary download (fixes #3837)",
+      "state": "closed",
+      "createdAt": "2026-05-01T18:37:02Z",
+      "mergedAt": null,
+      "url": "https://github.com/langchain-ai/docs/pull/3841"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 3833,
+      "title": "docs(langgraph): add explanations for set_entry_point and set_finish_point methods",
+      "state": "merged",
+      "createdAt": "2026-05-01T13:59:10Z",
+      "mergedAt": "2026-05-28T13:12:09Z",
+      "url": "https://github.com/langchain-ai/docs/pull/3833"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 3790,
+      "title": "fix(docs): correct CosmosDB checkpointer package name and add install command",
+      "state": "closed",
+      "createdAt": "2026-04-29T08:34:50Z",
+      "mergedAt": null,
+      "url": "https://github.com/langchain-ai/docs/pull/3790"
+    },
+    {
+      "repo": "langchain-ai/docs",
+      "number": 3742,
+      "title": "docs: add PGVectorStore vs PGVector comparison section",
+      "state": "merged",
+      "createdAt": "2026-04-26T10:23:21Z",
+      "mergedAt": "2026-05-27T19:30:58Z",
+      "url": "https://github.com/langchain-ai/docs/pull/3742"
+    }
+  ]
+}

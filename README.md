@@ -1,8 +1,8 @@
 # Udit Sharma — Portfolio
 
-A premium, dark-theme portfolio for **Udit Sharma**, AI Engineer (Agentic Systems & LLM Orchestration).
+A dark-theme portfolio for **Udit Sharma**, AI Engineer (agents, RAG and voice AI).
 Built to match a refined, minimal "luxe" aesthetic with smooth scrolling, scroll-triggered reveals,
-a cursor-following hero, a View-Transitions theme toggle, and a project carousel.
+a cursor-following hero, a View-Transitions theme toggle, and open-source status read live from GitHub.
 
 ## Tech stack
 
@@ -44,13 +44,34 @@ never touch code. Then redeploy — or push to GitHub and Vercel auto-deploys.
 
 ## Editing content
 
-All text lives in one typed file — **`lib/data.ts`**. Update your personal info, skills,
-experience, projects, open-source work, education, certifications and contact links there.
-Components never hard-code content, so the whole site updates from that single file.
+Keep it short: this is a portfolio, not a résumé. Roles, education and certifications live in
+`public/resume.pdf`.
+
+- **`lib/data.ts`**: hero, about, projects, contact links, nav. Components never hard-code content.
+- **`lib/oss.ts`**: the open-source record. `ossOrgs` lists which organisations count (one line adds a
+  company); `ossStories` holds the one-line story for each pull request, and `featured` picks the
+  four big cards.
+
+### Open-source status is live
+
+The home page reads my public pull requests from the GitHub API on the server and is regenerated
+every hour (`revalidate` in `app/page.tsx`). When a pull request is merged, the site shows it as
+merged within the hour, with no redeploy. The hero numbers ("fixes merged", "in review") and the
+"fixes merged at" company list come from the same feed.
+
+If GitHub cannot be reached, the page is built from the saved copy in `lib/oss-snapshot.json`.
+Refresh it now and then (and before a deploy):
+
+```bash
+npm run sync:oss
+```
+
+Optional: set `GITHUB_TOKEN` in Vercel (a token with no scopes is enough) for a higher GitHub rate
+limit. Without it the site still works.
 
 Key knobs:
-- `personal.siteUrl` — set this to your deployed URL (used for SEO, canonical, sitemap, OG).
-- `personal.resumeUrl` — defaults to `/resume.pdf`.
+- `personal.siteUrl`: the deployed URL (used for SEO, canonical, sitemap, OG).
+- `personal.resumeUrl`: defaults to `/resume.pdf`.
 
 ## Project structure
 
@@ -59,12 +80,13 @@ app/                # routes, layout, globals.css, SEO (sitemap/robots/manifest/
 components/
   chrome/           # nav, cursor, preloader, theme toggle, scroll progress, grain
   providers/        # theme (View Transitions), Lenis smooth-scroll, ready gate
-  sections/         # hero, about, skills, experience, projects, open-source,
-                    # education, certifications, contact, footer
-  shared/           # reveal, stagger, magnetic, text-reveal, section-heading
+  sections/         # hero, projects, open-source, about, contact
+  shared/           # reveal, magnetic, text-reveal, section-heading, cat stickers
   ui/               # shadcn primitives (button, badge)
-lib/                # data.ts (content), motion.ts (variants), icons.tsx, utils.ts
-public/             # favicon, resume.pdf
+lib/                # data.ts (content), oss.ts (open-source stories), github.ts (live feed),
+                    # oss-snapshot.json (saved feed), motion.ts, icons.tsx, utils.ts
+scripts/            # sync-oss.mjs (refreshes the saved feed)
+public/             # favicon, resume.pdf, cats/
 ```
 
 ## Deploy to Vercel

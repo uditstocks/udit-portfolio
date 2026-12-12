@@ -2,22 +2,17 @@
 
 import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, FileText, Linkedin } from "lucide-react";
 import { Magnetic } from "@/components/shared/magnetic";
 import { CatSticker } from "@/components/shared/cat-sticker";
+import { LiveClock } from "@/components/shared/live-clock";
+import { ThemeToggle } from "@/components/chrome/theme-toggle";
 import { getIcon } from "@/lib/icons";
-import { contactLinks, personal, quote, sections } from "@/lib/data";
-import {
-  easeOutExpo,
-  itemReveal,
-  lineReveal,
-  staggerContainer,
-  viewportSoft,
-} from "@/lib/motion";
+import { contact, contactLinks, personal } from "@/lib/data";
+import { easeOutExpo, lineReveal, staggerContainer, viewportSoft } from "@/lib/motion";
 
-export function Contact() {
+export function Contact({ year }: { year: number }) {
   const lenis = useLenis();
-  const year = 2026;
 
   const toTop = () => {
     if (lenis) lenis.scrollTo(0, { duration: 1.6 });
@@ -25,154 +20,145 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section !pb-0 relative">
-      {/* playful closing — grab and fling the cats; they spring back */}
+    <section id="contact" className="section contact-section !pb-0 relative">
+      {/* grab and fling the cats; they spring back */}
       <CatSticker
         src="/cats/contact.gif"
-        position="right-[5vw] top-[4vh]"
-        size={188}
+        position="right-[5vw] top-[6vh]"
+        size={150}
         rotate={6}
-        floatDelay={0}
         draggable
         visibilityClass="hidden lg:block"
       />
       <CatSticker
         src="/cats/skills.png"
-        position="right-[11vw] top-[34vh]"
-        size={132}
-        rotate={-12}
+        position="right-[4vw] top-[3vh]"
+        size={84}
+        rotate={-10}
         floatDelay={0.6}
         draggable
-        visibilityClass="hidden lg:block"
+        visibilityClass="block lg:hidden"
       />
-      <CatSticker
-        src="/cats/about.png"
-        position="right-[3vw] top-[54vh]"
-        size={120}
-        rotate={14}
-        floatDelay={1.1}
-        draggable
-        visibilityClass="hidden lg:block"
-      />
+
       <div className="container-x">
         <motion.span
-          className="eyebrow mb-8 block"
+          className="eyebrow mb-8 flex w-fit"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSoft}
           transition={{ duration: 0.6 }}
         >
-          {sections.contact}
+          {contact.eyebrow}
         </motion.span>
 
-        <div className="overflow-hidden">
-          <motion.h2
-            className="max-w-4xl text-[clamp(2.2rem,6vw,5rem)] font-medium lowercase leading-[1.05] tracking-tightest"
-            variants={lineReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportSoft}
-          >
-            let's build something intelligent.
+        <motion.div initial="hidden" whileInView="visible" viewport={viewportSoft} className="overflow-hidden pb-[0.08em]">
+          <motion.h2 className="contact-title" variants={lineReveal}>
+            {contact.headline}
           </motion.h2>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportSoft}
-          transition={{ duration: 0.7, delay: 0.1, ease: easeOutExpo }}
-          className="mt-8"
-        >
-          <Magnetic strength={0.25}>
-            <a
-              href={`mailto:${personal.email}`}
-              className="group inline-flex items-center gap-3 text-xl text-soft transition-colors hover:text-text sm:text-2xl"
-            >
-              <span className="border-b border-border pb-1 transition-colors group-hover:border-text">
-                {personal.email}
-              </span>
-              <ArrowUpRight
-                size={26}
-                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </a>
-          </Magnetic>
         </motion.div>
 
         <motion.div
-          className="mt-14 flex flex-wrap gap-4"
-          variants={staggerContainer(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportSoft}
-        >
-          {contactLinks.map((link) => {
-            const Icon = getIcon(link.icon);
-            return (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noreferrer" : undefined}
-                variants={itemReveal}
-                className="contact-link"
-                aria-label={link.label}
-              >
-                <Icon className="h-6 w-6" />
-                <span>{link.label}</span>
-              </motion.a>
-            );
-          })}
-        </motion.div>
-
-        <motion.figure
-          className="mt-16 max-w-3xl"
+          className="mt-10 flex flex-wrap gap-3"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportSoft}
           transition={{ duration: 0.7, ease: easeOutExpo }}
         >
-          <blockquote className="quote-text">
-            <span className="quote-mark" aria-hidden>
-              &ldquo;
-            </span>
-            {quote.text}
-          </blockquote>
-          <figcaption className="quote-author">- {quote.author}</figcaption>
-        </motion.figure>
+          <Magnetic strength={0.25}>
+            <a href={contact.primaryCta.href} className="pill pill-brand">
+              {contact.primaryCta.label} <ArrowUpRight size={18} />
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.25}>
+            <a href={personal.resumeUrl} target="_blank" rel="noreferrer" className="pill">
+              <FileText size={17} /> résumé
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.25}>
+            <a href={personal.linkedin} target="_blank" rel="noreferrer" className="pill">
+              <Linkedin size={17} /> linkedin
+            </a>
+          </Magnetic>
+        </motion.div>
+
+        {/* the spec sheet */}
+        <motion.dl
+          className="spec"
+          variants={staggerContainer(0.06)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportSoft}
+        >
+          {contact.rows.map((row) => (
+            <motion.div key={row.label} className="spec-row" variants={specRow}>
+              <dt className="spec-label">{row.label}</dt>
+              <dd className="spec-value">
+                {"live" in row && row.live && <span className="status-dot mr-2.5" aria-hidden="true" />}
+                {row.value}
+                {"clockZone" in row && row.clockZone && (
+                  <span className="text-muted">
+                    {" · "}
+                    <LiveClock timeZone={row.clockZone} label={personal.timezoneLabel} />
+                  </span>
+                )}
+              </dd>
+            </motion.div>
+          ))}
+          <motion.div className="spec-row" variants={specRow}>
+            <dt className="spec-label">email</dt>
+            <dd className="spec-value">
+              <a href={`mailto:${personal.email}`} className="spec-link" data-cursor="hover">
+                {personal.email}
+              </a>
+            </dd>
+          </motion.div>
+          <motion.div className="spec-row" variants={specRow}>
+            <dt className="spec-label">elsewhere</dt>
+            <dd className="spec-value flex flex-wrap gap-x-5 gap-y-2">
+              {contactLinks
+                .filter((l) => l.label !== "email")
+                .map((link) => {
+                  const Icon = getIcon(link.icon);
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
+                      className="spec-link inline-flex items-center gap-2"
+                      data-cursor="hover"
+                    >
+                      <Icon size={16} /> {link.label}
+                    </a>
+                  );
+                })}
+            </dd>
+          </motion.div>
+        </motion.dl>
       </div>
 
-      {/* closing bar (merged footer — single source of identity + credits) */}
-      <div className="mt-24 border-t border-border">
-        <div className="container-x flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium lowercase">
-              {personal.name.toLowerCase()}
-            </span>
-            <span className="text-sm text-muted">
-              {personal.role} · {personal.location}
-            </span>
-          </div>
-
-          <div className="flex items-end gap-7">
-            <div className="flex flex-col gap-1.5 text-xs text-muted md:items-end md:text-right">
-              <span>
-                © {year} {personal.name}. all rights reserved.
-              </span>
-              <span>designed &amp; built with Next.js, Tailwind &amp; Framer Motion.</span>
-            </div>
-            <button
-              type="button"
-              onClick={toTop}
-              className="theme-toggle shrink-0"
-              aria-label="Back to top"
-            >
+      {/* footer */}
+      <div className="mt-20 border-t border-border">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-muted">
+          <span>
+            © {year} {personal.name}
+          </span>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <button type="button" onClick={toTop} className="theme-toggle" aria-label="Back to top">
               <ArrowUp size={18} />
             </button>
           </div>
+        </div>
+        <div className="footer-name" aria-hidden="true">
+          {personal.name}
         </div>
       </div>
     </section>
   );
 }
+
+const specRow = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easeOutExpo } },
+};

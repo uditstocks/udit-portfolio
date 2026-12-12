@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/chrome/nav";
@@ -17,13 +17,21 @@ const inter = Inter({
   display: "swap",
 });
 
+// Display face for the big headings: bold, slightly condensed, full of character.
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  axes: ["opsz", "wdth"],
+});
+
 const description =
-  "Udit Sharma - AI Engineer building agentic AI systems: multi-agent orchestration, RAG pipelines & LLM workflows. Open-source contributor to LangChain.";
+  "Udit Sharma, AI engineer: AI agents, RAG and voice assistants for production. Fixes merged at LangChain, Meta, Microsoft, AG2 and Unsloth. Open to remote AI engineer roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(personal.siteUrl),
   title: {
-    default: "Udit Sharma - AI Engineer · Agentic AI & LLM Systems",
+    default: "Udit Sharma - AI Engineer · Agents, RAG & Voice AI",
     template: "%s · Udit Sharma",
   },
   description,
@@ -35,14 +43,16 @@ export const metadata: Metadata = {
     "Udit Sharma",
     "AI Engineer",
     "Agentic AI",
+    "AI Agents",
     "Multi-Agent Systems",
-    "LLM Orchestration",
     "LangChain",
     "LangGraph",
-    "RAG Pipelines",
+    "RAG",
+    "MCP",
+    "Voice AI",
+    "Open Source",
     "Python",
-    "Machine Learning Engineer",
-    "AI Developer",
+    "Remote AI Engineer",
     "Bhopal",
   ],
   alternates: { canonical: "/" },
@@ -56,7 +66,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: personal.siteUrl,
     siteName: `${personal.name} - Portfolio`,
-    title: "Udit Sharma - AI Engineer · Agentic Systems & LLM Orchestration",
+    title: "Udit Sharma - AI Engineer · Agents, RAG & Voice AI",
     description,
   },
   twitter: {
@@ -94,19 +104,20 @@ const jsonLd = {
   name: personal.name,
   url: personal.siteUrl,
   email: `mailto:${personal.email}`,
-  jobTitle: "AI Engineer · Agentic Systems & LLM Orchestration",
+  jobTitle: "AI Engineer",
   address: { "@type": "PostalAddress", addressLocality: "Bhopal", addressCountry: "IN" },
   sameAs: [personal.github, personal.linkedin],
   knowsAbout: [
-    "Agentic AI",
+    "AI Agents",
     "Multi-Agent Systems",
-    "LLM Orchestration",
-    "RAG Pipelines",
+    "Retrieval-Augmented Generation",
+    "Model Context Protocol",
+    "Voice AI",
     "LangChain",
     "LangGraph",
     "Python",
   ],
-  worksFor: { "@type": "Organization", name: "Node and Edges LLP" },
+  worksFor: { "@type": "Organization", name: "P2P.me" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Technocrats Institute of Technology, Bhopal" },
 };
 
@@ -114,7 +125,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{ __html: themeInitScript }}

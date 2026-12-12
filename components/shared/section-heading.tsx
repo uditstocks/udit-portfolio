@@ -11,38 +11,33 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Section title with an optional eyebrow label and a clip-mask reveal. */
-export function SectionHeading({
-  title,
-  eyebrow,
-  className,
-  id,
-}: SectionHeadingProps) {
+/**
+ * Section title with an optional eyebrow and a mask reveal.
+ * The wrapper (not the masked title) is what is watched for scrolling into
+ * view: a title that starts pushed down inside its mask is mostly hidden, so
+ * on a phone it never reached the "30% visible" mark and never appeared.
+ */
+export function SectionHeading({ title, eyebrow, className, id }: SectionHeadingProps) {
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <motion.div
+      className={cn("flex flex-col gap-4", className)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+    >
       {eyebrow && (
         <motion.span
           className="eyebrow"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.6 }}
+          variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
         >
           {eyebrow}
         </motion.span>
       )}
-      <div className="overflow-hidden">
-        <motion.h2
-          id={id}
-          className="section-title !mb-0"
-          variants={lineReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-        >
+      <div className="overflow-hidden pb-[0.06em]">
+        <motion.h2 id={id} className="display-title" variants={lineReveal}>
           {title}
         </motion.h2>
       </div>
-    </div>
+    </motion.div>
   );
 }

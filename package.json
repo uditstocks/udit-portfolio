@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "sync:oss": "node scripts/sync-oss.mjs"
   },
   "engines": {
     "node": ">=18.18.0"

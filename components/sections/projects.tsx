@@ -2,127 +2,146 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { CatSticker } from "@/components/shared/cat-sticker";
+import { CountUp } from "@/components/shared/count-up";
 import { getIcon } from "@/lib/icons";
 import { projects, sections } from "@/lib/data";
 import { cardReveal, staggerContainer, viewportSoft } from "@/lib/motion";
 
+/**
+ * Bold, coloured project cards. On a phone they sit in a row you swipe
+ * sideways (with dots that follow); from tablet width up they form a grid.
+ */
 export function Projects() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const onScroll = () => {
+      const card = rail.firstElementChild as HTMLElement | null;
+      if (!card) return;
+      const step = card.offsetWidth + parseFloat(getComputedStyle(rail).columnGap || "0");
+      setCurrent(Math.min(projects.length - 1, Math.round(rail.scrollLeft / step)));
+    };
+    rail.addEventListener("scroll", onScroll, { passive: true });
+    return () => rail.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goTo = (i: number) => {
+    const rail = railRef.current;
+    const card = rail?.children[i] as HTMLElement | undefined;
+    if (!rail || !card) return;
+    const pad = parseFloat(getComputedStyle(rail).paddingLeft || "0");
+    rail.scrollTo({ left: card.offsetLeft - pad, behavior: "smooth" });
+  };
+
   return (
-    <section id="work" className="section relative">
-      <CatSticker
-        src="/cats/work.jpg"
-        position="right-[5vw] bottom-[5vh]"
-        size={156}
-        rotate={-5}
-        floatDelay={1.2}
-        framed
-        visibilityClass="hidden lg:block"
-      />
+    <section id="work" className="section">
       <div className="container-x">
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow="projects" title={sections.work} />
           <span className="work-counter">
             {String(projects.length).padStart(2, "0")} shipped
+            <span className="md:hidden"> · swipe →</span>
           </span>
         </div>
+      </div>
 
-        <div className="flex flex-col">
-          {projects.map((project) => {
-            const Icon = getIcon(project.icon);
-            return (
-              <motion.article
-                key={project.id}
-                className="project-block"
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportSoft}
-                variants={staggerContainer(0.08)}
-              >
-                {/* ---- left rail: identity + meta ---- */}
-                <motion.div variants={cardReveal} className="project-rail">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="project-index"
-                      style={{ color: project.accent }}
+      <motion.div
+        ref={railRef}
+        className="project-rail"
+        variants={staggerContainer(0.1)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportSoft}
+      >
+        {projects.map((project) => {
+          const Icon = getIcon(project.icon);
+          return (
+            <motion.article
+              key={project.id}
+              variants={cardReveal}
+              className="project-card"
+              style={{ "--card": project.accent } as React.CSSProperties}
+            >
+              <div className="flex items-center justify-between">
+                <span className="project-meta">
+                  {project.index} / {project.year}
+                </span>
+                <span className="project-icon">
+                  <Icon size={20} strokeWidth={1.8} />
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <span className="project-kicker">{project.subtitle}</span>
+                <h3 className="project-title">{project.title}</h3>
+              </div>
+
+              <p className="project-desc">{project.description}</p>
+
+              {project.stat && (
+                <p className="project-stat">
+                  <CountUp value={project.stat.value} className="project-stat-value" />
+                  <span className="project-stat-label">{project.stat.label}</span>
+                </p>
+              )}
+
+              <div className="mt-auto flex flex-col gap-5">
+                <ul className="flex flex-wrap gap-2" aria-label="Built with">
+                  {project.tech.map((t) => (
+                    <li key={t} className="project-chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-btn project-btn-solid"
+                      aria-label={`${project.title}: code on GitHub`}
                     >
-                      {project.index}
-                    </span>
-                    <span className="text-sm tabular-nums text-muted">
-                      {project.year}
-                    </span>
-                  </div>
+                      <Github size={16} /> code
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-btn"
+                      aria-label={`${project.title}: live site`}
+                    >
+                      live <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </motion.div>
 
-                  <span
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-border"
-                    style={{ color: project.accent }}
-                  >
-                    <Icon size={22} strokeWidth={1.5} />
-                  </span>
-
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-xs uppercase tracking-[0.15em] text-muted">
-                      {project.subtitle}
-                    </span>
-                    <h3 className="work-title font-medium leading-tight">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <Badge key={t} data-cursor="hover">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="pill pill-filled"
-                      >
-                        <Github size={18} /> github
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="pill"
-                      >
-                        live demo <ArrowUpRight size={18} />
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-
-                {/* ---- right: narrative + highlights ---- */}
-                <motion.div variants={cardReveal} className="project-body">
-                  <p className="work-desc">{project.description}</p>
-
-                  <ul className="project-highlights">
-                    {project.highlights.map((h, i) => (
-                      <li key={i} className="project-highlight">
-                        <span
-                          className="project-highlight-bullet"
-                          style={{ backgroundColor: project.accent }}
-                        />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </motion.article>
-            );
-          })}
-        </div>
+      <div className="rail-dots md:hidden" role="tablist" aria-label="Projects">
+        {projects.map((project, i) => (
+          <button
+            key={project.id}
+            type="button"
+            role="tab"
+            aria-selected={current === i}
+            aria-label={project.title}
+            className="rail-dot"
+            data-on={current === i}
+            onClick={() => goTo(i)}
+          />
+        ))}
       </div>
     </section>
   );

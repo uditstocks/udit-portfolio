@@ -1,58 +1,36 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { getIcon } from "@/lib/icons";
-import { openSource, sections } from "@/lib/data";
-import { cardReveal, itemReveal, staggerContainer, viewportSoft } from "@/lib/motion";
+import { openSourceCopy, personal, sections } from "@/lib/data";
+import type { OssEntry, OssView } from "@/lib/oss";
+import { cardReveal, staggerContainer, viewportSoft } from "@/lib/motion";
 
-const stats = [
-  { value: String(openSource.length).padStart(2, "0"), label: "Merged PRs" },
-  { value: "1000s", label: "Developers reached" },
-  { value: "1", label: "CI outage fixed" },
-];
+function StatusChip({ entry }: { entry: OssEntry }) {
+  return (
+    <span className="os-chip" data-state={entry.state}>
+      <span className="os-chip-dot" aria-hidden="true" />
+      {entry.state === "merged" ? "merged" : "in review"}
+    </span>
+  );
+}
 
-export function OpenSource() {
+export function OpenSource({ view }: { view: OssView }) {
+  const [showAll, setShowAll] = useState(false);
+
   return (
     <section id="open-source" className="section">
       <div className="container-x">
         <SectionHeading
-          eyebrow="contributions"
+          eyebrow={openSourceCopy.eyebrow}
           title={sections.openSource}
           className="mb-4"
         />
-        <p className="mb-10 max-w-2xl text-lg text-muted">
-          Merged pull requests to{" "}
-          <a
-            href="https://github.com/langchain-ai/docs"
-            target="_blank"
-            rel="noreferrer"
-            className="text-soft underline decoration-border underline-offset-4 transition-colors hover:text-text"
-            data-cursor="hover"
-          >
-            langchain-ai/docs
-          </a>{" "}
-          - the official LangChain documentation, used by thousands of developers.
-        </p>
+        <p className="mb-10 max-w-2xl text-lg text-muted">{openSourceCopy.intro}</p>
 
-        {/* metrics band */}
-        <motion.div
-          className="os-stats"
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportSoft}
-        >
-          {stats.map((stat) => (
-            <motion.div key={stat.label} variants={itemReveal} className="os-stat">
-              <span className="os-stat-value">{stat.value}</span>
-              <span className="os-stat-label">{stat.label}</span>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* contribution cards */}
+        {/* the best fixes, one line each */}
         <motion.div
           className="os-grid"
           variants={staggerContainer(0.1)}
@@ -60,12 +38,12 @@ export function OpenSource() {
           whileInView="visible"
           viewport={viewportSoft}
         >
-          {openSource.map((item) => {
-            const Icon = getIcon(item.icon);
+          {view.featured.map((entry) => {
+            const story = entry.story!;
             return (
               <motion.a
-                key={item.id}
-                href={item.link}
+                key={entry.key}
+                href={entry.url}
                 target="_blank"
                 rel="noreferrer"
                 variants={cardReveal}
@@ -74,19 +52,26 @@ export function OpenSource() {
               >
                 <span className="os-card-accent" aria-hidden />
 
-                <div className="flex items-center justify-between">
-                  <span className="os-card-icon">
-                    <Icon size={18} strokeWidth={1.6} />
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="flex items-baseline gap-2.5">
+                    <span className="text-base font-medium">{entry.company}</span>
+                    <span className="font-mono text-xs text-muted">
+                      {entry.repoName} #{entry.number}
+                    </span>
                   </span>
-                  <span className="font-mono text-xs text-muted">{item.meta}</span>
+                  <StatusChip entry={entry} />
                 </div>
 
-                <h3 className="mt-6 text-lg font-medium leading-snug">
-                  {item.title}
-                </h3>
-                <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">
-                  {item.description}
-                </p>
+                {story.result && (
+                  <p className="os-result">
+                    <span className="os-result-value">{story.result}</span>
+                    {story.resultLabel && (
+                      <span className="os-result-label">{story.resultLabel}</span>
+                    )}
+                  </p>
+                )}
+
+                <h3 className="mt-5 flex-1 text-lg font-medium leading-snug">{story.hook}</h3>
 
                 <span className="card-link mt-6 group-hover:text-text">
                   view pull request
@@ -99,6 +84,63 @@ export function OpenSource() {
             );
           })}
         </motion.div>
+
+        {/* everything else, folded away until asked for */}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <button
+            type="button"
+            className="pill"
+            aria-expanded={showAll}
+            aria-controls="os-ledger"
+            onClick={() => setShowAll((open) => !open)}
+          >
+            {showAll ? "hide the list" : `see all ${view.ledger.length} pull requests`}
+            <ChevronDown
+              size={18}
+              className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`}
+            />
+          </button>
+          <span className="os-live">
+            <span className="os-live-dot" aria-hidden="true" />
+            {view.source === "live" ? "live from GitHub" : "from GitHub"} · {view.asOf}
+          </span>
+        </div>
+
+        <ul className="os-ledger mt-6" id="os-ledger" hidden={!showAll}>
+          {view.ledger.map((entry) => (
+            <li key={entry.key}>
+              <a
+                href={entry.url}
+                target="_blank"
+                rel="noreferrer"
+                className="os-row group"
+                data-cursor="hover"
+              >
+                <StatusChip entry={entry} />
+                <span className="os-row-company">{entry.company}</span>
+                <span className="os-row-text">{entry.story?.hook ?? entry.title}</span>
+                <span className="os-row-meta">
+                  {entry.repoName} #{entry.number} · {entry.date}
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  className="os-row-arrow transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          ))}
+          <li className="pt-5">
+            <a
+              href={`https://github.com/pulls?q=is%3Apr+author%3A${personal.githubHandle}+is%3Apublic`}
+              target="_blank"
+              rel="noreferrer"
+              className="card-link hover:text-text"
+              data-cursor="hover"
+            >
+              check them on github <ArrowUpRight size={16} />
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );
