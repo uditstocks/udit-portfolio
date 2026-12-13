@@ -613,10 +613,48 @@ html.transitioning-to-light::view-transition-new(root) {
     height: 100svh;
     min-height: 600px;
   }
-  @media (min-height: 600px) {
+  /* The stay-put effect needs the hero to fit one screen: tablets and up only. */
+  @media (min-width: 768px) and (min-height: 600px) {
     .hero-stage {
       position: sticky;
       top: 0;
+    }
+  }
+  /* Phones: no top bar; the hero grows to fit its content and scrolls normally. */
+  @media (max-width: 767px) {
+    .nav-pill-wrap {
+      display: none;
+    }
+    .hero-stage {
+      height: auto;
+      min-height: 100svh;
+    }
+    .hero-card {
+      position: relative;
+      inset: auto;
+      min-height: 100svh;
+    }
+    .hero-inner {
+      padding-top: calc(env(safe-area-inset-top) + 36px);
+      padding-bottom: 40px;
+    }
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (max-width: 480px) {
+    .hero-ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-ctas > div,
+    .hero-ctas .pill {
+      width: 100%;
+    }
+    .hero-ctas .pill {
+      padding: 0 0.9rem;
     }
   }
   .hero-card {

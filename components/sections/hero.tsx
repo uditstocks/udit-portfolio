@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Magnetic } from "@/components/shared/magnetic";
 import { MergeTerminal, type TerminalEntry } from "@/components/shared/merge-terminal";
 import { NameCat } from "@/components/shared/name-cat";
@@ -30,8 +30,18 @@ const rise = {
 
 export function Hero({ mergedCount, openCount, mergedAt, recentMerges }: HeroProps) {
   const { ready } = useReady();
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
   const vh = useRef(800);
+  // Phones scroll the hero away normally, so the shrink-back effect is for larger screens only.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const reduce = reduceMotion || narrow;
 
   // The sheet slides over a hero that shrinks back and dims.
   const { scrollY } = useScroll();
@@ -51,7 +61,7 @@ export function Hero({ mergedCount, openCount, mergedAt, recentMerges }: HeroPro
     <section id="top" className="hero-stage">
       <motion.div className="hero-card" style={reduce ? undefined : { scale, borderRadius: radius }}>
         <div className="hero-glow" aria-hidden="true" />
-        <motion.div className="hero-veil" style={{ opacity: veil }} aria-hidden="true" />
+        {!reduce && <motion.div className="hero-veil" style={{ opacity: veil }} aria-hidden="true" />}
 
         <motion.div className="container-x hero-inner" style={reduce ? undefined : { y: lift }}>
           <motion.p
@@ -109,7 +119,7 @@ export function Hero({ mergedCount, openCount, mergedAt, recentMerges }: HeroPro
                 </motion.a>
               )}
 
-              <motion.div className="flex flex-wrap gap-3" variants={rise}>
+              <motion.div className="hero-ctas" variants={rise}>
                 <Magnetic strength={0.25}>
                   <button type="button" onClick={openContact} className="pill pill-brand">
                     {hero.primaryCta.label} <ArrowUpRight size={18} />
