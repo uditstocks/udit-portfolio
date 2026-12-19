@@ -27,7 +27,7 @@ const display = Bricolage_Grotesque({
 });
 
 const description =
-  "Udit Sharma, AI engineer: AI agents, agent evals and RAG for production. Fixes merged at LangChain, Meta, Microsoft, AG2 and Unsloth.";
+  "Udit Sharma, AI engineer: AI agents, agent evals and RAG for production. Fixes merged at LangChain, Meta, Microsoft, AG2, Unsloth and Pydantic.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(personal.siteUrl),

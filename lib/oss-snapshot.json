@@ -1,11 +1,74 @@
 {
-  "fetchedAt": "2026-12-11T10:48:52.432Z",
+  "fetchedAt": "2026-12-19T20:35:30.372Z",
   "prs": [
+    {
+      "repo": "pydantic/monty",
+      "number": 1668,
+      "title": "Accept an explicit None for k in math.perm()",
+      "state": "merged",
+      "createdAt": "2026-12-16T14:58:49Z",
+      "mergedAt": "2026-12-18T17:58:18Z",
+      "url": "https://github.com/pydantic/monty/pull/1668"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "number": 23573,
+      "title": "Studio: import ShareGPT turns kept under \"messages\" in chat files",
+      "state": "merged",
+      "createdAt": "2026-12-14T20:09:10Z",
+      "mergedAt": "2026-12-16T19:47:05Z",
+      "url": "https://github.com/unslothai/unsloth/pull/23573"
+    },
+    {
+      "repo": "quixio/quix-streams",
+      "number": 1233,
+      "title": "fix(joins): search the whole interval from both sides in join_interval",
+      "state": "open",
+      "createdAt": "2026-12-13T14:00:16Z",
+      "mergedAt": null,
+      "url": "https://github.com/quixio/quix-streams/pull/1233"
+    },
+    {
+      "repo": "meta/prophet",
+      "number": 2825,
+      "title": "fix: sort user-supplied changepoints so changepoint plots mark the right dates",
+      "state": "open",
+      "createdAt": "2026-12-13T13:41:56Z",
+      "mergedAt": null,
+      "url": "https://github.com/meta/prophet/pull/2825"
+    },
+    {
+      "repo": "pytorch/rl",
+      "number": 4870,
+      "title": "[BugFix] Support per-step lmbda tensors in vec_td_lambda_return_estimate",
+      "state": "open",
+      "createdAt": "2026-12-13T13:38:17Z",
+      "mergedAt": null,
+      "url": "https://github.com/pytorch/rl/pull/4870"
+    },
+    {
+      "repo": "AnswerDotAI/fasthtml",
+      "number": 977,
+      "title": "Keep 0 and 0.0 in `qp` links and allow a route parameter named `p`",
+      "state": "open",
+      "createdAt": "2026-12-13T13:37:20Z",
+      "mergedAt": null,
+      "url": "https://github.com/AnswerDotAI/fasthtml/pull/977"
+    },
+    {
+      "repo": "meta/Ax",
+      "number": 5345,
+      "title": "Keep Pareto points when only some objectives have a threshold",
+      "state": "open",
+      "createdAt": "2026-12-13T13:36:53Z",
+      "mergedAt": null,
+      "url": "https://github.com/meta/Ax/pull/5345"
+    },
     {
       "repo": "meta/Ax",
       "number": 5337,
       "title": "Treat only a standalone baseline as a relative outcome constraint",
-      "state": "open",
+      "state": "closed",
       "createdAt": "2026-12-06T09:47:28Z",
       "mergedAt": null,
       "url": "https://github.com/meta/Ax/pull/5337"

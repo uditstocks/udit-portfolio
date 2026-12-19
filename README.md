@@ -50,7 +50,8 @@ Keep it short: this is a portfolio, not a résumé. Roles, education and certifi
 - **`lib/data.ts`**: hero, about, projects, contact links, nav. Components never hard-code content.
 - **`lib/oss.ts`**: the open-source record. `ossOrgs` lists which organisations count (one line adds a
   company); `ossStories` holds the one-line story for each pull request, and `featured` picks the
-  four big cards.
+  four big cards. A story's `landedAt` marks a pull request the company landed outside GitHub
+  (Meta lands through an import bot, so GitHub shows "closed"); the site then counts it as merged.
 
 ### Open-source status is live
 

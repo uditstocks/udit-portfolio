@@ -46,6 +46,12 @@ export interface OssStory {
   featured?: number;
   /** Card colour for featured fixes. */
   accent?: string;
+  /**
+   * When the company landed the pull request through its own internal system
+   * (Meta does this): GitHub shows it "closed", but the change is on the main
+   * branch under my name. The ISO time it landed; it then counts as merged.
+   */
+  landedAt?: string;
 }
 
 export const ossStories: OssStory[] = [
@@ -73,7 +79,7 @@ export const ossStories: OssStory[] = [
     number: 2803,
     featured: 3,
     accent: "#a5b4fc",
-    hook: "Forecasts silently landed on the wrong dates when the input was not sorted.",
+    hook: "Forecasts silently landed on the wrong dates when the input was not sorted. My fix shipped in Prophet 1.6.0, with credit in the release notes.",
     result: "5 of 6",
     resultLabel: "rows were wrong before the fix",
   },
@@ -88,6 +94,16 @@ export const ossStories: OssStory[] = [
   },
 
   /* ---------- the rest of the record ---------- */
+  {
+    repo: "pydantic/monty",
+    number: 1668,
+    hook: "math.perm(5, None) crashed with a TypeError; real Python returns 120.",
+  },
+  {
+    repo: "unslothai/unsloth",
+    number: 23573,
+    hook: "Unsloth Studio imported 0 chats from files that kept ShareGPT turns under \"messages\".",
+  },
   {
     repo: "unslothai/unsloth",
     number: 21425,
@@ -132,6 +148,8 @@ export const ossStories: OssStory[] = [
     repo: "meta/Ax",
     number: 5337,
     hook: "Any constraint whose metric name contained \"baseline\" was silently made relative.",
+    // Landed through Meta's import bot as commit 8d9914191, authored by me.
+    landedAt: "2026-12-17T18:38:16Z",
   },
   {
     repo: "elevenlabs/elevenlabs-python",
@@ -263,7 +281,13 @@ export function buildOssView(feed: OssFeed): OssView {
   const stories = new Map(ossStories.map((s) => [keyOf(s.repo, s.number), s]));
   const sortTime = (pr: LivePr) => Date.parse(pr.mergedAt ?? pr.createdAt) || 0;
 
-  const entries: OssEntry[] = feed.prs
+  // Pull requests a company landed outside GitHub count as merged on the day they landed.
+  const prs = feed.prs.map((pr): LivePr => {
+    const landedAt = stories.get(keyOf(pr.repo, pr.number))?.landedAt;
+    return pr.state === "closed" && landedAt ? { ...pr, state: "merged", mergedAt: landedAt } : pr;
+  });
+
+  const entries: OssEntry[] = prs
     .filter((pr) => pr.state !== "closed" && orgOf(pr))
     .sort((a, b) => {
       if (a.state !== b.state) return a.state === "merged" ? -1 : 1;

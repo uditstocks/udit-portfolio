@@ -60,7 +60,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#888" }}>
           <span>github.com/uditstocks</span>
-          <span>Fixes merged at LangChain · Meta · Microsoft · AG2 · Unsloth</span>
+          <span>Fixes merged at LangChain · Meta · Microsoft · AG2 · Unsloth · Pydantic</span>
         </div>
       </div>
     ),
