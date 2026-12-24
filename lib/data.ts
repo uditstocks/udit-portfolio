@@ -142,15 +142,15 @@ export const projects: Project[] = [
   {
     id: 3,
     index: "03",
-    title: "mcplint",
-    subtitle: "Security linter for MCP servers",
+    title: "Trinetra Capital AI",
+    subtitle: "Multi-agent trading assistant",
     year: "2026",
     description:
-      "Checks an MCP server before an agent trusts it: no network calls, no LLM calls, just rules. I wrote four of its rules plus pin and diff, and shipped v0.1.0.",
-    stat: { value: "3", label: "merged PRs, v0.1.0 shipped" },
-    tech: ["Python", "MCP", "GitHub Actions"],
-    github: "https://github.com/node-and-edge/mcplint",
-    icon: "shield",
+      "A supervisor and specialist agents research Indian stocks and place orders through Groww, with a hard cap on every order.",
+    stat: { value: "100%", label: "of orders wait for a human OK" },
+    tech: ["Python", "LangGraph", "NVIDIA NIM"],
+    github: "https://github.com/uditstocks/Trinetra-Capital-AI",
+    icon: "trendingUp",
     accent: "#60a5fa",
   },
   {
