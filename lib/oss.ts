@@ -30,6 +30,10 @@ export const ossOrgs: OssOrg[] = [
   { login: "elevenlabs", name: "ElevenLabs" },
   { login: "pydantic", name: "Pydantic" },
   { login: "lightly-ai", name: "Lightly" },
+  { login: "quixio", name: "Quix" },
+  { login: "AnswerDotAI", name: "Answer.AI" },
+  // PyTorch is a Meta project: its PRs count under Meta.
+  { login: "pytorch", name: "Meta" },
 ];
 
 export interface OssStory {
@@ -150,6 +154,33 @@ export const ossStories: OssStory[] = [
     hook: "Any constraint whose metric name contained \"baseline\" was silently made relative.",
     // Landed through Meta's import bot as commit 8d9914191, authored by me.
     landedAt: "2026-12-17T18:38:16Z",
+  },
+  {
+    repo: "meta/Ax",
+    number: 5361,
+    hook: "run_trials started trials that could never get data, then failed with a misleading error.",
+    landedAt: "2026-12-21T16:30:40Z",
+  },
+  {
+    repo: "meta/Ax",
+    number: 5345,
+    hook: "get_pareto_frontier() returned an empty list when only some objectives had a threshold.",
+    landedAt: "2026-12-23T16:52:36Z",
+  },
+  {
+    repo: "pytorch/rl",
+    number: 4870,
+    hook: "TD(lambda) with a per-step lambda crashed, or silently returned wrong values.",
+  },
+  {
+    repo: "quixio/quix-streams",
+    number: 1233,
+    hook: "join_interval() silently dropped a match when the later record arrived first.",
+  },
+  {
+    repo: "AnswerDotAI/fasthtml",
+    number: 977,
+    hook: "Route links blanked 0 and 0.0, so user.to(uid=0) gave a 404.",
   },
   {
     repo: "elevenlabs/elevenlabs-python",
@@ -274,7 +305,7 @@ function orgOf(pr: LivePr): OssOrg | undefined {
 /** Company names for the given entries, kept in `ossOrgs` order. */
 function companiesIn(entries: OssEntry[]): string[] {
   const present = new Set(entries.map((entry) => entry.company));
-  return ossOrgs.map((org) => org.name).filter((name) => present.has(name));
+  return Array.from(new Set(ossOrgs.map((org) => org.name))).filter((name) => present.has(name));
 }
 
 export function buildOssView(feed: OssFeed): OssView {
